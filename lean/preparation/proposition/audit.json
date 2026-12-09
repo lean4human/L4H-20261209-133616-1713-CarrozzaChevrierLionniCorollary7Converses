@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both branches begin at D = 3 and n = 2. The three-qubit theorem of Proposition 8 covers only one part of this domain.",
+      "clause": "two-universal-converses",
+      "conclusion": "A proof establishes at least one entire universal converse. A disproof must refute both universal assertions, as the fixed TrureTuring result does.",
+      "definitions": "The two branches use the ordered Eq. (30) and the color-symmetric Eq. (31) of the same trace-invariant construction.",
+      "dependencies": "The p. 5 paragraph after Corollary 7 identifies both alternatives and refers back to Definition 1 and Eqs. (30)–(31) for their meanings.",
+      "hypotheses": "In both branches the state is a normalized complex pure tensor with positive local dimensions, and irreducibility is assumed before concluding positivity.",
+      "nonvacuity": "Choosing D = 3 with all local dimensions 2 gives the three-qubit system of Proposition 8, which includes the irreducible W state cited immediately afterward.",
+      "quantifiers": "Each disjunct binds its own universal family of party counts, dimensions, states and orders. The disjunction is outside both universal propositions.",
+      "scope_and_credit": "Carrozza, Chevrier and Lionni raise both general converse questions. The disjunctive proposition is the statement registered by the dossier and used by the fixed TrureTuring refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binder k = 0 gives D = 3 and n = 2 is included. The dimension condition permits a leg of dimension 1 and excludes a zero-dimensional leg.",
+      "clause": "ordered-converse",
+      "conclusion": "Irreducibility implies the strict inequality 0 < ordered k hd ψ σ n for every color ordering, reversing the implication in Corollary 7.",
+      "definitions": "The finite dependent product Coordinate d indexes an orthonormal tensor basis. ordered evaluates the Eq. (30) real negative logarithm at the given σ and n.",
+      "dependencies": "The branch uses the local ReducibleTensor and ordered definitions together with the Mathlib finite sum and permutation types, and binds all its data explicitly.",
+      "hypotheses": "The sum of Complex.normSq over the product coordinates equals one, and the negation of ReducibleTensor expresses Definition 1 for ψ.",
+      "nonvacuity": "Proposition 8 and its W-state example give irreducible normalized three-qubit states where the hypotheses hold and the ordered value is positive.",
+      "quantifiers": "For every k, every local dimension family d on Fin (k + 3), each positive-dimension witness and each tensor ψ, the conclusion runs over every natural n at least 2 and every permutation σ.",
+      "scope_and_credit": "The paper proves the ordered implication from positivity in Corollary 7 and the converse for three qubits in Proposition 8 and irreducible SHT states in Theorem 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the normalization divides by 3! and includes all six permutations. The bound n ≥ 2 includes the lowest order discussed with Corollary 7.",
+      "clause": "color-symmetric-converse",
+      "conclusion": "The required real number is strictly positive under the irreducibility hypothesis. A vanishing average for a single eligible tuple refutes this entire branch.",
+      "definitions": "The averaged function takes the sum of the Eq. (30) values over Equiv.Perm (Fin (k + 3)) and divides by Nat.factorial (k + 3) as specified in Eq. (31).",
+      "dependencies": "Eq. (31) defines the mean from the ordered values. In the forward direction a positive mean supplies a positive ordered term to which Corollary 7 applies.",
+      "hypotheses": "The domain and irreducibility antecedent are identical to the ordered branch. The value of the factorial is determined by the actual number of parties.",
+      "nonvacuity": "The sum ranges over a nonempty finite permutation type containing the identity. Its denominator is positive at every allowed party count.",
+      "quantifiers": "The branch quantifies over D = k + 3, all positive dimension families, all normalized irreducible pure tensors and every natural n at least 2. The permutation ranges inside the average.",
+      "scope_and_credit": "The paragraph after Corollary 7 explicitly names the color-symmetric version. The paper gives positive averages in the proved special cases via positivity of every ordered term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The D = 3 boundary is k = 0. A one-dimensional local space has its unique basis coordinate, and the positive-dimension proof supplies the zero index in every leg.",
+      "clause": "finite-pure-state-domain",
+      "conclusion": "The coordinate representation includes every state in the finite-dimensional unit pure-state domain MD used in the paper.",
+      "definitions": "A coordinate consists of one basis index in Fin (d i) for each i. A function from those coordinates to ℂ gives the pure-state amplitudes in Eq. (2).",
+      "dependencies": "The correspondence uses finite orthonormal product bases, the finite index types Fin, and the complex norm-square in Mathlib.",
+      "hypotheses": "The universal branches require hd and impose unit norm by summing Complex.normSq across the finite coordinate space.",
+      "nonvacuity": "The all-zero coordinate exists by hd. The basis vector there has unit norm, and irreducible normalized examples include the W state when D = 3 and d is constantly 2.",
+      "quantifiers": "For each natural k, Fin (k + 3) indexes the parties and d assigns a positive natural dimension to every party in both universal branches.",
+      "scope_and_credit": "The Introduction and Objectives and results fix D ≥ 3, finite local dimensions and unit pure states. Eq. (2) explicitly expands their amplitudes in local bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proper supports can include the empty support and can overlap. An empty list contributes a scalar unit product and fits the Eq. (9) product after inserting unit factors.",
+      "clause": "proper-support-factorization",
+      "conclusion": "The negation of this equality-witness proposition is irreducibility. Grouping factors on equal supports and inserting unit factors recovers the proper-subset indexing of Eq. (9), and that indexing can itself be enumerated.",
+      "definitions": "Off-support dimension one encodes a product unit leg. productMap multiplies local matrix entries, and the two tensor-product embeddings compare the original tensor with the regrouped product of the factors.",
+      "dependencies": "Definition 1 and Eq. (9) use local-unitary equivalence, including local isometries for differing spaces. A comparison unitary in common spaces can be absorbed into one isometry family.",
+      "hypotheses": "Every support excludes at least one party. The unit norm of each factor assures that all effective local factor dimensions are positive, and U†U = I and V†V = I enforce local isometric embeddings.",
+      "nonvacuity": "A fully product unit tensor admits singleton-supported factors. The paper also exhibits genuinely tripartite entangled product-of-pair tensors, illustrating the scope of overlapping proper supports.",
+      "quantifiers": "ReducibleTensor existentially binds a finite list of proper supports, local dimensions and normalized factor tensors, as well as common dimensions and a pair of isometries for each party.",
+      "scope_and_credit": "Carrozza, Chevrier and Lionni define this stronger form of entanglement in Definition 1. Their LU-equivalence discussion cites Definition 2.2 of reference [6] for different local spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D = 3 the chain has two column pairs and one internal wire. The even-D output swap is a permutation of the endpoint basis, so it leaves the trace powers of the Gram matrix invariant.",
+      "clause": "open-graph-contraction",
+      "conclusion": "The product and sum realize the open graph of Eq. (24) in paired endpoint bases. In odd-numbered zero-based columns both pairs are swapped to account for alternating white and black vertices.",
+      "definitions": "Each adjacent pair of colors in the σ-order contributes a two-color reduced density entry. marginalEntry contracts equal basis indices of all other colors and conjugates the black-vertex amplitude.",
+      "dependencies": "The p. 2 vertex and edge contraction rules explain the finite partial traces. Eqs. (24)–(26) identify the first and last σ-colors as the matrix endpoints and use its adjoint for the Gram matrix.",
+      "hypotheses": "A permutation assigns distinct colors to each adjacent pair σ(i), σ(i+1). Positive dimensions let marginalEntry fix placeholder coordinates in these two legs, so every traced coordinate assignment is counted exactly once.",
+      "nonvacuity": "Every endpoint and internal wire index ranges over two basis coordinates of a positive-dimensional local space. The nonzero contraction on unit states is accounted for by Lemma 5 and Eq. (29).",
+      "quantifiers": "For every admissible D, d, ψ and σ, the product runs through the D − 1 column pairs and the sum ranges over the internal wire assignments with the endpoint pairs fixed.",
+      "scope_and_credit": "The graph is the ordered construction of the paper. The dossier and fixed TrureTuring source give the finite-coordinate expression used for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the quotient is within the real logarithm domain. A nonzero rank-one Gram matrix gives quotient one and yields zero, agreeing with the criterion used in Appendix B.",
+      "clause": "ordered-trace-ratio",
+      "conclusion": "The target applies the negative real logarithm to the quotient trace(X^n) / (trace(X)^n), with the sign and exponent specified in Eq. (30).",
+      "definitions": "Matrix.conjTranspose gives A†, and trace of the nth power of X = A A† gives the invariant from cyclic gluing in Eq. (26). The real parts agree with the traces of these positive semidefinite powers.",
+      "dependencies": "Eqs. (25)–(26) specify X and its cyclic powers, Eq. (29) supplies the nonvanishing input used in Lemma 5, and Mathlib supplies real log, complex real parts and matrix traces.",
+      "hypotheses": "On the normalized tensor domain, Eq. (29) and the strictly positive cyclic invariant ensure X has positive trace. A nonzero positive semidefinite X then has positive trace of each positive power.",
+      "nonvacuity": "The trace positivity from the nonzero Gram matrix makes the logarithm argument a positive real number on the unit-state domain and prevents division by zero.",
+      "quantifiers": "For each admissible party count, dimension family, tensor, permutation and natural order, ordered defines the Eq. (30) value used at n ≥ 2.",
+      "scope_and_credit": "The ordered trace-ratio definition is Eq. (30) of Carrozza, Chevrier and Lionni. The local trace formula preserves the ratio for that Gram matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D = 3 the mean is over six terms. If every ordered term is zero then the mean is zero, including for D = 4 and n = 2 as used by the fixed refutation.",
+      "clause": "factorial-normalized-average",
+      "conclusion": "The term averaged is the color-symmetric R^(n) in Eq. (31), whose strict positivity is the second conclusion under review.",
+      "definitions": "The arithmetic mean of all ordered values is formed using the real cast of Nat.factorial (k + 3), which is the number of permutations.",
+      "dependencies": "Eq. (31) provides the normalization and Eq. (30) provides every summand. Mathlib represents the finite permutation type and factorial.",
+      "hypotheses": "Each summand is the ordered value for the same state and the same n. The factorial is positive for all natural k.",
+      "nonvacuity": "The permutation sum includes the identity and has a nonzero normalization. Lemma 5 applies to each ordered summand on normalized states.",
+      "quantifiers": "For each admitted k, d, ψ and n, the sum ranges once over all permutations of the D = k + 3 party colors.",
+      "scope_and_credit": "The paper introduces this color-symmetric value immediately before Theorem 6 and includes its converse in the paragraph after Corollary 7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3292dfd4ebadfabcb5b611e7002dca29a514b02d684632dbca6e1f3cdf6d9b7",
+  "repository": "lean4human/L4H-20261209-133616-1713-CarrozzaChevrierLionniCorollary7Converses",
+  "reviewer_operation": "site-review-NdO_xmdKJQonNlL-hnr6bN2srJrW_zw4Y5Zz_i4aVl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete paragraph after Corollary 7 and the hypotheses of Corollary 7 in arXiv:2611.27660v1 with the frozen statement. Both universal converses and their full domains are present. I checked the normalization and product bases under Eq. (2), LU comparison and proper supports under Definition 1 and Eq. (9), the open graph construction and cyclic traces under Eqs. (24)–(26), and the strict positivity tests in Eqs. (30)–(31). The text extraction omits the Eq. (24) drawing, so the finite-coordinate contraction was cross-checked against the dossier and the fixed Lean declaration, along with the paper’s vertex and edge rules and matrix description. Theorem 6 and Proposition 8 give the stated special cases. The fixed TrureTuring result has type ¬ claim, where claim is the same disjunction of universal converses. The extracted bounds in Eqs. (27)–(28) appear reversed. The audit uses the positivity argument in Eq. (29) and the positivity of the eigenvalues contributing to each trace power.",
+  "source_digest": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522",
+  "target_id": "proposition"
+}

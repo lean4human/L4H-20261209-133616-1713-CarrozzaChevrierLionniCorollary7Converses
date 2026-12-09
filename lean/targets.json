@@ -24,6 +24,30 @@
           "value": "两个逆命题检验这些基于迹不变量的纠缠单调量，能否在任意有限局部维数下检测出所有不可约纠缠纯态。"
         }
       },
+      "review": {
+        "boundary_cases": "k = 0 and n = 2 realize the lower bounds. Dimension one is allowed. Empty support and repeated proper supports fit Eq. (9) via units and grouping. Endpoint swaps permute basis indices.",
+        "correspondence": {
+          "conclusion": "The target asks whether at least one whole universal converse holds. The ordered one requires positivity for every permutation and the symmetric one requires positivity of the factorial-normalized sum.",
+          "correspondence": "Taking D = k + 3 preserves all party counts. Product bases give Coordinate and Tensor, proper-support unit factors and common embeddings give ReducibleTensor, and paired graph wires give the ordered trace formula and its finite mean.",
+          "definitions": "Eq. (2) supplies pure-state coordinates, Definition 1 and Eq. (9) supply irreducibility up to local isometries, and Eqs. (24)–(31) supply the graph contraction, its trace ratio and the average.",
+          "hypotheses": "Each universal branch considers a unit pure tensor over positive finite complex local dimensions with D ≥ 3, irreducible in the sense of Definition 1, and an integer order n ≥ 2.",
+          "reviewer": "site-review-NdO_xmdKJQonNlL-hnr6bN2srJrW_zw4Y5Zz_i4aVl0",
+          "scope": "The registration covers both general converses in the single p. 5 paragraph. The paper settles the restrictions in Theorem 6 and Proposition 8. The distinct questions on genuine Rényi multi-entropy monotonicity on pp. 4 and 6 have their own scopes.",
+          "source_statement": "The p. 5 paragraph immediately after Corollary 7 of arXiv:2611.27660v1 asks whether irreducibility also implies positivity for the ordered quantity or its color-symmetric version."
+        },
+        "dependencies": "The target uses Mathlib finite index types, matrix operations, complex norm squares, permutations, factorial and real logarithm. The prospective disproof separately imports the TrureTuring module pinned at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Fin (k + 3) indexes the parties. Fin (d i) indexes each positive-dimensional local space, Coordinate d indexes their product basis and Tensor d gives complex amplitudes. The monotone values are real numbers.",
+        "evidence": {
+          "audit_sha256": "157ce45dde6cdbe98fedc4a9f56c504fa0f391b22aba38ddcd6f1464160eb5fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3292dfd4ebadfabcb5b611e7002dca29a514b02d684632dbca6e1f3cdf6d9b7"
+        },
+        "nonvacuity": "The paper identifies the three-qubit W state as irreducible. For any unit state, Eq. (29) and the positivity of the cyclic invariant give a nonzero Gram matrix, so both trace powers in the ratio are positive. The average divides by a positive factorial.",
+        "preparer": "site-publication-63f5bcefe676a24f7cce28076a60791a7df17266",
+        "reviewer": "site-review-NdO_xmdKJQonNlL-hnr6bN2srJrW_zw4Y5Zz_i4aVl0",
+        "source_sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522",
+        "target_digest": "2181862f568b5909d7d0cd49c0c2d04faa3682dc6b843a6317fdd15c7a0c0235"
+      },
       "source": {
         "authors": [
           "Sylvain Carrozza",
@@ -36,7 +60,7 @@
         "revision": "63f5bcefe676a24f7cce28076a60791a7df17266",
         "sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2181862f568b5909d7d0cd49c0c2d04faa3682dc6b843a6317fdd15c7a0c0235"
     }
   }

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does at least one of the following two universal converses to Corollary 7 hold?",
+      "id": "two-universal-converses",
+      "lean_fragment": "orderedConverse ∨ averagedConverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R_{\\sigma}^{(n)}(\\psi)>0$ for every $\\sigma\\in S_D$.",
+      "id": "ordered-converse",
+      "lean_fragment": "  let orderedConverse : Prop :=\n    ∀ (k : ℕ) (d : Fin (k + 3) → ℕ) (hd : ∀ i, 0 < d i) (ψ : Tensor d),\n      Finset.sum Finset.univ (fun x : Coordinate d => Complex.normSq (ψ x)) = 1 → ¬ ReducibleTensor ψ →\n        ∀ n : ℕ, 2 ≤ n → ∀ σ, 0 < ordered k hd ψ σ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R^{(n)}(\\psi)>0$.",
+      "id": "color-symmetric-converse",
+      "lean_fragment": "  let averagedConverse : Prop :=\n    ∀ (k : ℕ) (d : Fin (k + 3) → ℕ) (hd : ∀ i, 0 < d i) (ψ : Tensor d),\n      Finset.sum Finset.univ (fun x : Coordinate d => Complex.normSq (ψ x)) = 1 → ¬ ReducibleTensor ψ →\n        ∀ n : ℕ, 2 ≤ n → 0 < averaged k hd ψ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\psi\\in\\bigotimes_{i=1}^D\\mathbb C^{d_i}$ has norm one and each $d_i$ is a positive integer.",
+      "id": "finite-pure-state-domain",
+      "lean_fragment": "  let Coordinate {D : ℕ} (d : Fin D → ℕ) := (i : Fin D) → Fin (d i)\n\n  let Tensor {D : ℕ} (d : Fin D → ℕ) := Coordinate d → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 1 and Eq. (9) define irreducibility as the absence of a product decomposition into normalized pure states supported on proper subsets of the parties, up to local-unitary equivalence with local isometries when dimensions differ. Supports may overlap. Factors can be described by a finite list with one-dimensional legs off their supports. Grouping factors with the same support and inserting unit factors recovers the product indexed by proper subsets in Eq. (9).",
+      "id": "proper-support-factorization",
+      "lean_fragment": "  let productMap {A : Type} [Fintype A] (H : A → Type) {T : A → Type}\n      (L : ∀ a, Matrix (T a) (H a) ℂ) :\n      Matrix (∀ a, T a) (∀ a, H a) ℂ := fun y x => Finset.prod Finset.univ (fun a => L a (y a) (x a))\n\n  /- Eq. (9) in finite orthonormal bases, allowing two independent local embeddings. -/\n  let ReducibleTensor {D : ℕ} {d : Fin D → ℕ} (ψ : Tensor d) : Prop :=\n    ∃ (k : ℕ) (S : Fin k → Finset (Fin D)) (dims : Fin k → Fin D → ℕ)\n      (η : (j : Fin k) → Tensor (dims j)) (common : Fin D → ℕ)\n      (U : (i : Fin D) → Matrix (Fin (common i)) (Fin (d i)) ℂ)\n      (V : (i : Fin D) → Matrix (Fin (common i)) ((j : Fin k) → Fin (dims j i)) ℂ),\n      (∀ j, S j ≠ Finset.univ) ∧\n      (∀ j i, i ∉ S j → dims j i = 1) ∧\n      (∀ j, Finset.sum Finset.univ (fun x => Complex.normSq (η j x)) = 1) ∧\n      (∀ i, Matrix.conjTranspose (U i) * U i = 1) ∧\n      (∀ i, Matrix.conjTranspose (V i) * V i = 1) ∧\n      Matrix.mulVec (productMap (fun i => Fin (d i)) U) ψ =\n        Matrix.mulVec (productMap (fun i => (j : Fin k) → Fin (dims j i)) V)\n          (fun x => Finset.prod Finset.univ (fun j => η j (fun i => x i j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a permutation $\\sigma$, let $A_\\sigma(\\psi)$ be the open colored-graph contraction of Eq. (24) and let $X_\\sigma=A_\\sigma(\\psi)A_\\sigma(\\psi)^\\dagger$.",
+      "id": "open-graph-contraction",
+      "lean_fragment": "  let contraction (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (σ : Equiv.Perm (Fin (k + 3))) :\n      Matrix (Wire d (σ (Fin.last (k + 2)))) (Wire d (σ 0)) ℂ :=\n    fun out input =>\n      Finset.sum Finset.univ (fun wire : (i : Fin (k + 3)) → Wire d (σ i) =>\n        if wire 0 = input ∧ wire (Fin.last (k + 2)) = (if (k + 3) % 2 = 0 then out.swap else out) then\n          Finset.prod Finset.univ (fun i : Fin (k + 2) =>\n            if i.val % 2 = 0 then\n              marginalEntry hd ψ (σ i.castSucc) (σ i.succ) (wire i.castSucc) (wire i.succ)\n            else\n              marginalEntry hd ψ (σ i.castSucc) (σ i.succ) (wire i.castSucc).swap (wire i.succ).swap)\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Eqs. (25)–(30) give $R_\\sigma^{(n)}(\\psi)=-\\log\\!\\left(\\operatorname{tr}(X_\\sigma^n)/(\\operatorname{tr}X_\\sigma)^n\\right)$. Lemma 5 gives positivity of the traces for unit states.",
+      "id": "ordered-trace-ratio",
+      "lean_fragment": "  let ordered (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (σ : Equiv.Perm (Fin (k + 3))) (n : ℕ) : ℝ :=\n    let A := contraction k hd ψ σ\n    let X := A * Matrix.conjTranspose A\n    (-Real.log ((Matrix.trace (X ^ n)).re / (Matrix.trace X).re ^ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Eq. (31) gives $R^{(n)}(\\psi)=(D!)^{-1}\\sum_{\\sigma\\in S_D} R_\\sigma^{(n)}(\\psi)$.",
+      "id": "factorial-normalized-average",
+      "lean_fragment": "  let averaged (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (n : ℕ) : ℝ :=\n    Finset.sum Finset.univ (fun σ : Equiv.Perm (Fin (k + 3)) => ordered k hd ψ σ n) /\n      (Nat.factorial (k + 3) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63f5bcefe676a24f7cce28076a60791a7df17266",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the two universal assertions as a disjunction. The fixed TrureTuring declaration refutes both using the same four-qubit state, and the proposed proof file cites that declaration.",
+      "credit": "Sylvain Carrozza, Johann Chevrier and Luca Lionni ask the general questions after Corollary 7 and prove special cases in Theorem 6 and Proposition 8. TrureTuring formalizes the common counterexample using the cluster state of Gour and Wallach, Eq. (3) of arXiv:1006.0036v2.",
+      "motivation": "The questions test whether the trace-invariant quantities of Eqs. (30)–(31) detect all irreducible multipartite pure states over finite complex local spaces.",
+      "statement": "Does at least one of the following two universal converses to Corollary 7 hold?\n\n1. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R_{\\sigma}^{(n)}(\\psi)>0$ for every $\\sigma\\in S_D$.\n\n2. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R^{(n)}(\\psi)>0$.",
+      "title": "Carrozza–Chevrier–Lionni converses to Corollary 7 on irreducible multipartite entanglement"
+    },
+    "zh": {
+      "contribution": "Lean 目标把两条全称逆命题写成析取。固定的 TrureTuring 声明用同一个四量子位态否定两条命题，拟提交的证明文件直接引用该声明。",
+      "credit": "Sylvain Carrozza、Johann Chevrier 和 Luca Lionni 在推论 7 后提出一般问题，并在定理 6 和命题 8 中证明特例。TrureTuring 以 Gour 和 Wallach 在 arXiv:1006.0036v2 式 (3) 给出的簇态形式化共同反例。",
+      "motivation": "这两个问题检验由迹不变量构造的有序量和颜色对称平均，能否检测有限维复局部空间中的每一个不可约多体纠缠纯态。",
+      "statement": "推论 7 的以下两个全称逆命题，是否至少有一个成立？\n\n1. 对每个整数 $D\\ge 3$、任意一组有限正局部维数、任意归一化且具有不可约 $D$ 体纠缠的复纯态 $\\psi$，以及每个整数 $n\\ge 2$，对每个 $\\sigma\\in S_D$ 都有 $R_{\\sigma}^{(n)}(\\psi)>0$。\n\n2. 对每个整数 $D\\ge 3$、任意一组有限正局部维数、任意归一化且具有不可约 $D$ 体纠缠的复纯态 $\\psi$，以及每个整数 $n\\ge 2$，均有 $R^{(n)}(\\psi)>0$。",
+      "title": "Carrozza–Chevrier–Lionni 推论 7 的逆命题（不可约多体纠缠）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133616-1713-CarrozzaChevrierLionniCorollary7Converses",
+  "review_scope": {
+    "boundary_cases": "k = 0 and n = 2 realize the lower bounds. Dimension one is allowed. Empty support and repeated proper supports fit Eq. (9) via units and grouping. Endpoint swaps permute basis indices.",
+    "correspondence": {
+      "conclusion": "The target asks whether at least one whole universal converse holds. The ordered one requires positivity for every permutation and the symmetric one requires positivity of the factorial-normalized sum.",
+      "correspondence": "Taking D = k + 3 preserves all party counts. Product bases give Coordinate and Tensor, proper-support unit factors and common embeddings give ReducibleTensor, and paired graph wires give the ordered trace formula and its finite mean.",
+      "definitions": "Eq. (2) supplies pure-state coordinates, Definition 1 and Eq. (9) supply irreducibility up to local isometries, and Eqs. (24)–(31) supply the graph contraction, its trace ratio and the average.",
+      "hypotheses": "Each universal branch considers a unit pure tensor over positive finite complex local dimensions with D ≥ 3, irreducible in the sense of Definition 1, and an integer order n ≥ 2.",
+      "reviewer": "site-review-NdO_xmdKJQonNlL-hnr6bN2srJrW_zw4Y5Zz_i4aVl0",
+      "scope": "The registration covers both general converses in the single p. 5 paragraph. The paper settles the restrictions in Theorem 6 and Proposition 8. The distinct questions on genuine Rényi multi-entropy monotonicity on pp. 4 and 6 have their own scopes.",
+      "source_statement": "The p. 5 paragraph immediately after Corollary 7 of arXiv:2611.27660v1 asks whether irreducibility also implies positivity for the ordered quantity or its color-symmetric version."
+    },
+    "dependencies": "The target uses Mathlib finite index types, matrix operations, complex norm squares, permutations, factorial and real logarithm. The prospective disproof separately imports the TrureTuring module pinned at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "Fin (k + 3) indexes the parties. Fin (d i) indexes each positive-dimensional local space, Coordinate d indexes their product basis and Tensor d gives complex amplitudes. The monotone values are real numbers.",
+    "nonvacuity": "The paper identifies the three-qubit W state as irreducible. For any unit state, Eq. (29) and the positivity of the cyclic invariant give a nonzero Gram matrix, so both trace powers in the ratio are positive. The average divides by a positive factorial.",
+    "preparer": "site-publication-63f5bcefe676a24f7cce28076a60791a7df17266",
+    "reviewer": "site-review-NdO_xmdKJQonNlL-hnr6bN2srJrW_zw4Y5Zz_i4aVl0",
+    "source_sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522",
+    "target_digest": "2181862f568b5909d7d0cd49c0c2d04faa3682dc6b843a6317fdd15c7a0c0235"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sylvain Carrozza",
+      "Johann Chevrier",
+      "Luca Lionni"
+    ],
+    "locator": "p. 5, paragraph immediately after Corollary 7, beginning “In general, whether the converse implication also holds”.",
+    "path": "README.md",
+    "prior_credit": "The source proves the ordered converse for three qubits in Proposition 8 and for irreducible spectral hypergraph-tensor states in Theorem 6. Strict positivity of the corresponding averages follows in those cases. TrureTuring records a common counterexample to both universal converses, using the cluster state from Eq. (3) of Gilad Gour and Nolan R. Wallach, arXiv:1006.0036v2.",
+    "revision": "63f5bcefe676a24f7cce28076a60791a7df17266",
+    "sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522"
+  },
+  "source_digest": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522",
+  "sources": {
+    "README.md": {
+      "sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.LinearAlgebra.Matrix.ConjTranspose\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\n/-- The disjunction of the two universal converses asked immediately after Corollary 7. -/\ndef wishpool_target_prop : Prop :=\n  let Coordinate {D : ℕ} (d : Fin D → ℕ) := (i : Fin D) → Fin (d i)\n\n  let Tensor {D : ℕ} (d : Fin D → ℕ) := Coordinate d → ℂ\n\n  let Wire {D : ℕ} (d : Fin D → ℕ) (i : Fin D) := Fin (d i) × Fin (d i)\n\n  let fill {D : ℕ} {d : Fin D → ℕ} (a b : Fin D)\n      (x : Fin (d a)) (y : Fin (d b)) (z : Coordinate d) : Coordinate d :=\n    fun i => if h : i = a then h.symm ▸ x else if h : i = b then h.symm ▸ y else z i\n\n  /- One column pair contributes the reduced density of its two incident strand colors. -/\n  let marginalEntry {D : ℕ} {d : Fin D → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (a b : Fin D) (p : Wire d a) (q : Wire d b) : ℂ :=\n    Finset.sum Finset.univ (fun z : Coordinate d =>\n      if z a = ⟨0, hd a⟩ ∧ z b = ⟨0, hd b⟩ then\n        ψ (fill a b p.1 q.1 z) * star (ψ (fill a b p.2 q.2 z))\n      else 0)\n\n  /- Matrix of the tensor product of local linear maps in the product bases. -/\n  let productMap {A : Type} [Fintype A] (H : A → Type) {T : A → Type}\n      (L : ∀ a, Matrix (T a) (H a) ℂ) :\n      Matrix (∀ a, T a) (∀ a, H a) ℂ := fun y x => Finset.prod Finset.univ (fun a => L a (y a) (x a))\n\n  /- Eq. (9) in finite orthonormal bases, allowing two independent local embeddings. -/\n  let ReducibleTensor {D : ℕ} {d : Fin D → ℕ} (ψ : Tensor d) : Prop :=\n    ∃ (k : ℕ) (S : Fin k → Finset (Fin D)) (dims : Fin k → Fin D → ℕ)\n      (η : (j : Fin k) → Tensor (dims j)) (common : Fin D → ℕ)\n      (U : (i : Fin D) → Matrix (Fin (common i)) (Fin (d i)) ℂ)\n      (V : (i : Fin D) → Matrix (Fin (common i)) ((j : Fin k) → Fin (dims j i)) ℂ),\n      (∀ j, S j ≠ Finset.univ) ∧\n      (∀ j i, i ∉ S j → dims j i = 1) ∧\n      (∀ j, Finset.sum Finset.univ (fun x => Complex.normSq (η j x)) = 1) ∧\n      (∀ i, Matrix.conjTranspose (U i) * U i = 1) ∧\n      (∀ i, Matrix.conjTranspose (V i) * V i = 1) ∧\n      Matrix.mulVec (productMap (fun i => Fin (d i)) U) ψ =\n        Matrix.mulVec (productMap (fun i => (j : Fin k) → Fin (dims j i)) V)\n          (fun x => Finset.prod Finset.univ (fun j => η j (fun i => x i j)))\n\n  /- Eq. (24) for D = k+3. Each column pair traces all colors other than the\n  two strand colors incident to it. Internal strands carry top–bottom pairs. -/\n  let contraction (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (σ : Equiv.Perm (Fin (k + 3))) :\n      Matrix (Wire d (σ (Fin.last (k + 2)))) (Wire d (σ 0)) ℂ :=\n    fun out input =>\n      Finset.sum Finset.univ (fun wire : (i : Fin (k + 3)) → Wire d (σ i) =>\n        if wire 0 = input ∧ wire (Fin.last (k + 2)) = (if (k + 3) % 2 = 0 then out.swap else out) then\n          Finset.prod Finset.univ (fun i : Fin (k + 2) =>\n            if i.val % 2 = 0 then\n              marginalEntry hd ψ (σ i.castSucc) (σ i.succ) (wire i.castSucc) (wire i.succ)\n            else\n              marginalEntry hd ψ (σ i.castSucc) (σ i.succ) (wire i.castSucc).swap (wire i.succ).swap)\n        else 0)\n\n  let ordered (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (σ : Equiv.Perm (Fin (k + 3))) (n : ℕ) : ℝ :=\n    let A := contraction k hd ψ σ\n    let X := A * Matrix.conjTranspose A\n    (-Real.log ((Matrix.trace (X ^ n)).re / (Matrix.trace X).re ^ n))\n\n  let averaged (k : ℕ) {d : Fin (k + 3) → ℕ} (hd : ∀ i, 0 < d i)\n      (ψ : Tensor d) (n : ℕ) : ℝ :=\n    Finset.sum Finset.univ (fun σ : Equiv.Perm (Fin (k + 3)) => ordered k hd ψ σ n) /\n      (Nat.factorial (k + 3) : ℝ)\n\n  let orderedConverse : Prop :=\n    ∀ (k : ℕ) (d : Fin (k + 3) → ℕ) (hd : ∀ i, 0 < d i) (ψ : Tensor d),\n      Finset.sum Finset.univ (fun x : Coordinate d => Complex.normSq (ψ x)) = 1 → ¬ ReducibleTensor ψ →\n        ∀ n : ℕ, 2 ≤ n → ∀ σ, 0 < ordered k hd ψ σ n\n\n  let averagedConverse : Prop :=\n    ∀ (k : ℕ) (d : Fin (k + 3) → ℕ) (hd : ∀ i, 0 < d i) (ψ : Tensor d),\n      Finset.sum Finset.univ (fun x : Coordinate d => Complex.normSq (ψ x)) = 1 → ¬ ReducibleTensor ψ →\n        ∀ n : ℕ, 2 ≤ n → 0 < averaged k hd ψ n\n  orderedConverse ∨ averagedConverse\n",
+    "state": "preparing",
+    "target_digest": "2181862f568b5909d7d0cd49c0c2d04faa3682dc6b843a6317fdd15c7a0c0235"
+  },
+  "target_id": "proposition"
+}
