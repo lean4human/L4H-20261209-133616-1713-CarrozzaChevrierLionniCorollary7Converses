@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133616-1713-CarrozzaChevrierLionniCorollary7Converses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does at least one of the following two universal converses to Corollary 7 hold?\n\n1. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R_{\\sigma}^{(n)}(\\psi)>0$ for every $\\sigma\\in S_D$.\n\n2. For every integer $D\\ge 3$, all positive finite local dimensions, every normalized irreducibly $D$-partite entangled complex pure state $\\psi$ and every integer $n\\ge 2$, one has $R^{(n)}(\\psi)>0$.",
+          "title": "Carrozza–Chevrier–Lionni converses to Corollary 7 on irreducible multipartite entanglement",
+          "value": "The two converses ask whether these trace-invariant monotones detect every irreducibly entangled pure state across arbitrary finite local dimensions."
+        },
+        "zh": {
+          "statement": "推论 7 的以下两个全称逆命题，是否至少有一个成立？\n\n1. 对每个整数 $D\\ge 3$、任意一组有限正局部维数、任意归一化且具有不可约 $D$ 体纠缠的复纯态 $\\psi$，以及每个整数 $n\\ge 2$，对每个 $\\sigma\\in S_D$ 都有 $R_{\\sigma}^{(n)}(\\psi)>0$。\n\n2. 对每个整数 $D\\ge 3$、任意一组有限正局部维数、任意归一化且具有不可约 $D$ 体纠缠的复纯态 $\\psi$，以及每个整数 $n\\ge 2$，均有 $R^{(n)}(\\psi)>0$。",
+          "title": "Carrozza–Chevrier–Lionni 推论 7 的逆命题（不可约多体纠缠）",
+          "value": "两个逆命题检验这些基于迹不变量的纠缠单调量，能否在任意有限局部维数下检测出所有不可约纠缠纯态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sylvain Carrozza",
+          "Johann Chevrier",
+          "Luca Lionni"
+        ],
+        "locator": "p. 5, paragraph immediately after Corollary 7, beginning “In general, whether the converse implication also holds”.",
+        "path": "README.md",
+        "prior_credit": "The source proves the ordered converse for three qubits in Proposition 8 and for irreducible spectral hypergraph-tensor states in Theorem 6. Strict positivity of the corresponding averages follows in those cases. TrureTuring records a common counterexample to both universal converses, using the cluster state from Eq. (3) of Gilad Gour and Nolan R. Wallach, arXiv:1006.0036v2.",
+        "revision": "63f5bcefe676a24f7cce28076a60791a7df17266",
+        "sha256": "9cbbece9ba293c85a09c483a5baecaecca967f4b77358569867e369a40930522"
+      },
+      "state": "preparing",
+      "target_digest": "2181862f568b5909d7d0cd49c0c2d04faa3682dc6b843a6317fdd15c7a0c0235"
+    }
+  }
 }
